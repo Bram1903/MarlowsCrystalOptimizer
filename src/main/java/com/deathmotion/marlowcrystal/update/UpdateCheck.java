@@ -16,7 +16,7 @@ import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 
-@SuppressWarnings("unused") // on Fabric only the Mod Menu and YACL integrations call this, and Stonecutter drops them below 1.20.2
+@SuppressWarnings("unused") // on Fabric only Mod Menu calls run and available, and Stonecutter drops its update checker below 1.20.5
 public final class UpdateCheck {
 
     private final Settings settings;

@@ -45,6 +45,7 @@ publishMods {
             optional("modmenu")
         }
         if (hasYacl) optional("yacl")
+        optional("cloth-config")
     }
 
     curseforge {
@@ -61,6 +62,7 @@ publishMods {
             optional("modmenu")
         }
         if (hasYacl) optional("yacl")
+        optional("cloth-config")
     }
 
     github {

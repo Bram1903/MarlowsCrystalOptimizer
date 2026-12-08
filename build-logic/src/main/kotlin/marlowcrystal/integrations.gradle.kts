@@ -15,6 +15,10 @@ repositories {
         forRepository { maven("https://maven.isxander.dev/releases") { name = "Xander Maven" } }
         filter { includeGroup("dev.isxander") }
     }
+    exclusiveContent {
+        forRepository { maven("https://maven.shedaniel.me/") { name = "Shedaniel" } }
+        filter { includeGroup("me.shedaniel.cloth") }
+    }
 }
 
 dependencies {
@@ -25,4 +29,5 @@ dependencies {
     stonecutterPropertyOrNull("deps.yacl")?.let { yacl ->
         integration("dev.isxander:yet-another-config-lib:$yacl-$loader") { isTransitive = false }
     }
+    integration("me.shedaniel.cloth:cloth-config-$loader:${stonecutterProperty("deps.cloth")}") { isTransitive = false }
 }

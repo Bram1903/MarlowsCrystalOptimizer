@@ -2,7 +2,7 @@
 /*package com.deathmotion.marlowcrystal.loader.neoforge;
 
 import com.deathmotion.marlowcrystal.MarlowCrystal;
-import com.deathmotion.marlowcrystal.integration.yacl.SettingsScreen;
+import com.deathmotion.marlowcrystal.integration.SettingsScreens;
 import com.deathmotion.marlowcrystal.network.ServerSession;
 import com.deathmotion.marlowcrystal.network.ServerboundPacket;
 import com.deathmotion.marlowcrystal.network.packet.ChallengePacket;
@@ -15,6 +15,7 @@ import com.deathmotion.marlowcrystal.network.packet.OptOutPacket;
 import com.deathmotion.marlowcrystal.network.packet.VersionPacket;
 //?}
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket;
 import net.neoforged.api.distmarker.Dist;
@@ -40,6 +41,7 @@ import net.neoforged.neoforge.network.registration.IPayloadRegistrar;
 ^///?}
 
 import java.util.concurrent.CompletableFuture;
+import java.util.function.UnaryOperator;
 
 @Mod(MarlowCrystal.MOD_ID)
 public class MarlowCrystalNeoForge {
@@ -55,8 +57,9 @@ public class MarlowCrystalNeoForge {
         NeoForge.EVENT_BUS.addListener(MarlowCrystalNeoForge::onLoggingIn);
         NeoForge.EVENT_BUS.addListener(MarlowCrystalNeoForge::onLoggingOut);
 
-        if (ModList.get().isLoaded(SettingsScreen.YACL_MOD_ID)) {
-            registerConfigScreen(container);
+        UnaryOperator<Screen> settingsScreen = SettingsScreens.find(ModList.get()::isLoaded);
+        if (settingsScreen != null) {
+            registerConfigScreen(container, settingsScreen);
         }
 
         // Turning off NeoForge's own version check in fml.toml turns this one off too.
@@ -66,12 +69,12 @@ public class MarlowCrystalNeoForge {
     }
 
     @SuppressWarnings("unused") // the lambda signature is fixed by NeoForge
-    private static void registerConfigScreen(ModContainer container) {
+    private static void registerConfigScreen(ModContainer container, UnaryOperator<Screen> settingsScreen) {
         //? if >=1.20.5 {
-        container.registerExtensionPoint(IConfigScreenFactory.class, (owner, parent) -> SettingsScreen.create(parent));
+        container.registerExtensionPoint(IConfigScreenFactory.class, (owner, parent) -> settingsScreen.apply(parent));
         //?} else {
         /^container.registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
-                () -> new ConfigScreenHandler.ConfigScreenFactory((client, parent) -> SettingsScreen.create(parent)));
+                () -> new ConfigScreenHandler.ConfigScreenFactory((client, parent) -> settingsScreen.apply(parent)));
         ^///?}
     }
 

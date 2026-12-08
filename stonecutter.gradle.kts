@@ -3,7 +3,7 @@ plugins {
     id("marlowcrystal.release")
 }
 
-stonecutter active "26.1-fabric"
+stonecutter active "26.4-fabric"
 
 stonecutter parameters {
     val (version, loader) = current.project.split('-', limit = 2)
@@ -31,6 +31,12 @@ stonecutter parameters {
         }
         string(current.parsed >= "26.1") {
             replace("PayloadTypeRegistry.playC2S()", "PayloadTypeRegistry.serverboundPlay()")
+        }
+        string(current.parsed >= "26.4") {
+            replace("net.neoforged.fml.VersionChecker", "net.neoforged.neoforge.common.VersionChecker")
+        }
+        string(current.parsed >= "26.4") {
+            replace("getDeclaredField(\"results\")", "getDeclaredField(\"RESULTS\")")
         }
     }
 }

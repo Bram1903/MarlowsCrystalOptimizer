@@ -1,10 +1,10 @@
 mod.id = "marlowcrystal"
 mod.name = "Marlow's Crystal Optimizer"
 mod.group = "com.deathmotion.marlowcrystal"
-mod.version = "2.0.1-SNAPSHOT"
+mod.version = "2.0.1"
 mod.archive = "marlows-crystal-optimizer"
 
-loomx.loom_version = "1.18.1"
+loomx.loom_version = "1.19.7"
 
 [fabric."1.19"]
 mod.mc_compat = ">=1.19 <=1.20.1"
@@ -13,9 +13,11 @@ mod.mc_releases = ["1.19", "1.19.1", "1.19.2", "1.19.3", "1.19.4", "1.20", "1.20
 deps.fabric_loader = "0.16.5"
 deps.fabric_api = "0.55.1+1.19"
 deps.modmenu = "4.0.4"
+deps.cloth = "8.3.134"
 
 ["1.20.4"]
 deps.yacl = "3.6.6+1.20.4"
+deps.cloth = "13.0.138"
 
 [fabric."1.20.4"]
 mod.mc_compat = ">=1.20.2 <=1.20.4"
@@ -41,9 +43,11 @@ mod.mc_releases = ["1.20.5", "1.20.6"]
 deps.neoforge = "20.5.21-beta"
 deps.neoforge_build = "20.6.122"
 deps.yacl = "3.6.6+1.20.6"
+deps.cloth = "14.0.139"
 
 ["1.21"]
 deps.yacl = "3.8.1+1.21.1"
+deps.cloth = "15.0.140"
 
 [fabric."1.21"]
 mod.mc_compat = ">=1.20.5 <=1.21.4"
@@ -61,6 +65,7 @@ deps.neoforge = "21.0.143"
 
 ["1.21.5"]
 deps.yacl = "3.8.1+1.21.5"
+deps.cloth = "18.0.145"
 
 [fabric."1.21.5"]
 mod.mc_compat = ">=1.21.5 <=1.21.10"
@@ -80,6 +85,7 @@ deps.neoforge = "21.5.74"
 mod.mc_range = "1.21.11"
 mod.mc_releases = ["1.21.11"]
 deps.yacl = "3.8.1+1.21.11"
+deps.cloth = "21.11.160"
 
 [fabric."1.21.11"]
 mod.mc_compat = "1.21.11"
@@ -95,14 +101,35 @@ deps.neoforge = "21.11.42"
 mod.mc_range = "26.1-26.3"
 mod.mc_releases = ["26.1", "26.1.1", "26.1.2", "26.2", "26.3"]
 deps.yacl = "3.9.6+26.1"
+deps.cloth = "26.1.154"
 
 [fabric."26.1"]
-mod.mc_compat = ">=26.1"
+mod.mc_compat = ">=26.1 <26.4"
 deps.fabric_loader = "0.18.4"
 deps.fabric_api = "0.144.0+26.1"
 deps.fabric_api_min = "0.144.0"
 deps.modmenu = "18.0.1"
 
 [neoforge."26.1"]
-mod.mc_compat = "[26.1,)"
+mod.mc_compat = "[26.1,26.4)"
 deps.neoforge = "26.1.0.19-beta"
+
+# YetAnotherConfigLib and Cloth Config have no NeoForge 26.4 build yet, and Cloth Config no Fabric one, so these
+# compile against their 26.3 builds.
+["26.4"]
+mod.mc_range = "26.4"
+mod.mc_releases = ["26.4"]
+deps.cloth = "26.3.161"
+
+[fabric."26.4"]
+mod.mc_compat = ">=26.4"
+deps.fabric_loader = "0.20.1"
+deps.fabric_api = "0.169.2+26.4"
+deps.fabric_api_min = "0.169.2"
+deps.modmenu = "22.0.0-beta.2"
+deps.yacl = "3.9.11+26.4"
+
+[neoforge."26.4"]
+mod.mc_compat = "[26.4,)"
+deps.neoforge = "26.4.0.0-beta"
+deps.yacl = "3.9.7+26.3"

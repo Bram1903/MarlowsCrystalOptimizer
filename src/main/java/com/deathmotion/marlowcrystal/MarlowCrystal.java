@@ -84,8 +84,6 @@ public final class MarlowCrystal {
         return pastKeptCrystal;
     }
 
-    // Only the YACL settings screen calls this, and Stonecutter drops that screen below 1.20.2.
-    @SuppressWarnings("unused")
     public void saveSettings() {
         settingsFile.save(settings);
         updateCheck.settingsSaved();

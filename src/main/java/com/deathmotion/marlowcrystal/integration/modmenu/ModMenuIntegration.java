@@ -4,40 +4,35 @@ package com.deathmotion.marlowcrystal.integration.modmenu;
 //? if >=1.20.5 {
 import com.deathmotion.marlowcrystal.MarlowCrystal;
 //?}
-//? if >=1.20.2 {
-import com.deathmotion.marlowcrystal.integration.yacl.SettingsScreen;
-//?}
+import com.deathmotion.marlowcrystal.integration.SettingsScreens;
 //? if >=1.20.5 {
 import com.deathmotion.marlowcrystal.update.PublishedBuild;
 //?}
-//? if >=1.20.2 {
 import com.terraformersmc.modmenu.api.ConfigScreenFactory;
-//?}
 import com.terraformersmc.modmenu.api.ModMenuApi;
 //? if >=1.20.5 {
 import com.terraformersmc.modmenu.api.UpdateChannel;
 import com.terraformersmc.modmenu.api.UpdateChecker;
 import com.terraformersmc.modmenu.api.UpdateInfo;
 //?}
-//? if >=1.20.2 {
 import net.fabricmc.loader.api.FabricLoader;
-//?}
+import net.minecraft.client.gui.screens.Screen;
 
 //? if >=1.20.5 {
 import java.util.Optional;
 //?}
+import java.util.function.UnaryOperator;
 
 public class ModMenuIntegration implements ModMenuApi {
 
-    //? if >=1.20.2 {
     @Override
     public ConfigScreenFactory<?> getModConfigScreenFactory() {
-        if (FabricLoader.getInstance().isModLoaded(SettingsScreen.YACL_MOD_ID)) {
-            return SettingsScreen::create;
+        UnaryOperator<Screen> settingsScreen = SettingsScreens.find(FabricLoader.getInstance()::isModLoaded);
+        if (settingsScreen != null) {
+            return settingsScreen::apply;
         }
         return ModMenuApi.super.getModConfigScreenFactory();
     }
-    //?}
 
     //? if >=1.20.5 {
     @Override

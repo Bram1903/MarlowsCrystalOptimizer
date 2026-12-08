@@ -7,7 +7,7 @@ import com.deathmotion.marlowcrystal.loader.LoaderAccess;
 import com.deathmotion.marlowcrystal.update.PublishedBuild;
 import com.deathmotion.marlowcrystal.update.ReleaseChannel;
 import net.neoforged.fml.ModList;
-import net.neoforged.fml.VersionChecker;
+import net.neoforged.neoforge.common.VersionChecker;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforgespi.language.IModInfo;
 import org.apache.maven.artifact.versioning.ComparableVersion;
@@ -45,17 +45,18 @@ public final class NeoForgeLoaderAccess implements LoaderAccess {
     }
 
     // NeoForge only fills its mod list from the update JSON a mod declares, which cannot follow the update source or
-    // experimental builds settings. Its results table has been the same private field from NeoForge 20.4 to 26.3.
+    // experimental builds settings. Its results table is a private field that NeoForge 26.4 moved and renamed, so a
+    // NeoForge that moves it again must only cost the update badge, not crash the settings screen as it saves.
     @Override
     @SuppressWarnings("unchecked")
     public void showUpdate(@Nullable PublishedBuild update) {
         try {
-            Field field = VersionChecker.class.getDeclaredField("results");
+            Field field = VersionChecker.class.getDeclaredField("RESULTS");
             field.setAccessible(true);
             Map<IModInfo, VersionChecker.CheckResult> results = (Map<IModInfo, VersionChecker.CheckResult>) field.get(null);
             ModList.get().getModContainerById(MarlowCrystal.MOD_ID)
                     .ifPresent(container -> results.put(container.getModInfo(), checkResult(update)));
-        } catch (ReflectiveOperationException | RuntimeException e) {
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
             Log.warn("Could not show the update check in the mod list: " + e.getMessage());
         }
     }

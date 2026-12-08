@@ -27,7 +27,8 @@ using:
 * **Minecraft 1.21.5 – 1.21.10:** Requires **Fabric Loader `0.16.10` or newer**
 * **Minecraft 1.21.11:** Requires **Fabric Loader `0.17.3` or newer**
 * **Minecraft 26.1 – 26.2:** Requires **Fabric Loader `0.18.4` or newer**
-* **Minecraft 26.3 and above:** Requires **Fabric Loader `0.19.3` or newer**
+* **Minecraft 26.3:** Requires **Fabric Loader `0.19.3` or newer**
+* **Minecraft 26.4 and above:** Requires **Fabric Loader `0.20.1` or newer**
 
 Make sure you have the correct Fabric Loader version installed to ensure full compatibility.
 
@@ -38,7 +39,8 @@ On NeoForge it requires:
 * **Minecraft 1.21 – 1.21.4:** Requires **NeoForge `21.0.143` or newer**
 * **Minecraft 1.21.5 – 1.21.10:** Requires **NeoForge `21.5.74` or newer**
 * **Minecraft 1.21.11:** Requires **NeoForge `21.11.42` or newer**
-* **Minecraft 26.1 and above:** Requires **NeoForge `26.1.0.19-beta` or newer**
+* **Minecraft 26.1 – 26.3:** Requires **NeoForge `26.1.0.19-beta` or newer**
+* **Minecraft 26.4 and above:** Requires **NeoForge `26.4.0.0-beta` or newer**
 
 ## Table of Contents
 
@@ -60,8 +62,8 @@ On NeoForge it requires:
 
 | Platform | Supported Versions |
 |----------|--------------------|
-| Fabric   | 1.19 - 26.3        |
-| NeoForge | 1.20.4 - 26.3      |
+| Fabric   | 1.19 - 26.4        |
+| NeoForge | 1.20.4 - 26.4      |
 
 ## Installation
 
@@ -72,12 +74,16 @@ On NeoForge it requires:
 
 ## Optional Integrations
 
-Both mods are optional.
+All of these mods are optional.
 
-| Mod                                                  | Adds                                                     | Minecraft |
-|------------------------------------------------------|----------------------------------------------------------|-----------|
-| [Mod Menu](https://modrinth.com/mod/modmenu)         | Update badge in the mod list, Fabric only                | 1.20.5+   |
-| [YetAnotherConfigLib](https://modrinth.com/mod/yacl) | Settings screen, needs Mod Menu on Fabric                | 1.20.2+   |
+| Mod                                                   | Adds                                                     | Minecraft |
+|-------------------------------------------------------|----------------------------------------------------------|-----------|
+| [Mod Menu](https://modrinth.com/mod/modmenu)          | Update badge in the mod list, Fabric only                | 1.20.5+   |
+| [YetAnotherConfigLib](https://modrinth.com/mod/yacl)  | Settings screen, needs Mod Menu on Fabric                | 1.20.2+   |
+| [Cloth Config](https://modrinth.com/mod/cloth-config) | Settings screen, needs Mod Menu on Fabric                | 1.19+     |
+
+YetAnotherConfigLib and Cloth Config show the same settings, so either one is enough. With both installed, the settings
+open in YetAnotherConfigLib, and in Cloth Config when YetAnotherConfigLib cannot open them.
 
 The update check looks at Modrinth, or at GitHub when that is picked under Updates, and only offers versions built for
 your Minecraft version and mod loader. It skips beta builds unless Experimental Builds is turned on, which takes effect

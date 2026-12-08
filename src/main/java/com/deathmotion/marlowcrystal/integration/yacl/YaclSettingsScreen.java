@@ -14,11 +14,9 @@ import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-public final class SettingsScreen {
+public final class YaclSettingsScreen {
 
-    public static final String YACL_MOD_ID = "yet_another_config_lib_v3";
-
-    private SettingsScreen() {
+    private YaclSettingsScreen() {
     }
 
     public static Screen create(Screen parent) {
