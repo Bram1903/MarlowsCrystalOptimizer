@@ -37,17 +37,17 @@ final class OptOutNotice {
 
     private static Component message() {
         Component hover = Component.empty()
-                .append(Component.literal("Why is this disabled?\n").withStyle(ChatFormatting.AQUA))
-                .append(Component.literal("• This server has requested Marlow's Crystal Optimizer to be disabled.\n").withStyle(ChatFormatting.GRAY))
-                .append(Component.literal("• This may be to enforce server rules or avoid compatibility issues.\n").withStyle(ChatFormatting.GRAY))
-                .append(Component.literal("\nThis only applies while you are connected to this server.").withStyle(ChatFormatting.DARK_GRAY));
+                .append(Component.translatable("marlowcrystal.opt_out.hover.title").withStyle(ChatFormatting.AQUA))
+                .append(Component.translatable("marlowcrystal.opt_out.hover.server").withStyle(ChatFormatting.GRAY))
+                .append(Component.translatable("marlowcrystal.opt_out.hover.compatibility").withStyle(ChatFormatting.GRAY))
+                .append(Component.translatable("marlowcrystal.opt_out.hover.scope").withStyle(ChatFormatting.DARK_GRAY));
 
         //? if >=1.21.5 {
         Style hoverStyle = Style.EMPTY.withHoverEvent(new HoverEvent.ShowText(hover));
         //?} else {
         /*Style hoverStyle = Style.EMPTY.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, hover));
         *///?}
-        Component text = Component.literal("Optimizer disabled on this server.")
+        Component text = Component.translatable("marlowcrystal.opt_out.message")
                 .withStyle(hoverStyle.withColor(ChatFormatting.RED));
 
         return PREFIX.copy()

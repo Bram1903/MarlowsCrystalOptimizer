@@ -1,0 +1,16 @@
+{
+  "marlowcrystal.config.title": "Marlow's Crystal Optimizer",
+  "marlowcrystal.config.category.crystals": "水晶",
+  "marlowcrystal.config.keep_render": "保留渲染",
+  "marlowcrystal.config.keep_render.description": "在服务器移除被击破的水晶之前，使其保持可见。下一颗水晶仍可立即放置在它原来的位置。如果服务器并未击破它，那么一旦确认这一点，这次放置就会停止，最迟在命中后 30 刻（正常刻速率下为 1.5 秒）停止。",
+  "marlowcrystal.config.category.updates": "更新",
+  "marlowcrystal.config.update_source": "更新来源",
+  "marlowcrystal.config.update_source.description": "从何处查找适用于你的 Minecraft 版本和模组加载器的新版本。",
+  "marlowcrystal.config.experimental_builds": "实验性构建",
+  "marlowcrystal.config.experimental_builds.description": "查找新版本时，除了完整发行版外，也会提供 Beta 构建。Beta 构建在正式发布前仍可能发生变化。",
+  "marlowcrystal.opt_out.message": "此服务器已禁用优化器。",
+  "marlowcrystal.opt_out.hover.title": "为什么被禁用了？\n",
+  "marlowcrystal.opt_out.hover.server": "• 此服务器要求禁用 Marlow's Crystal Optimizer。\n",
+  "marlowcrystal.opt_out.hover.compatibility": "• 这可能是为了执行服务器规则或避免兼容性问题。\n",
+  "marlowcrystal.opt_out.hover.scope": "\n此限制仅在连接此服务器时生效。"
+}

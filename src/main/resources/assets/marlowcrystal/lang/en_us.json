@@ -7,5 +7,10 @@
   "marlowcrystal.config.update_source": "Update Source",
   "marlowcrystal.config.update_source.description": "Where to look for new versions built for your Minecraft version and mod loader.",
   "marlowcrystal.config.experimental_builds": "Experimental Builds",
-  "marlowcrystal.config.experimental_builds.description": "Also offers beta builds when looking for new versions, not only full releases. Beta builds can still change before they are released."
+  "marlowcrystal.config.experimental_builds.description": "Also offers beta builds when looking for new versions, not only full releases. Beta builds can still change before they are released.",
+  "marlowcrystal.opt_out.message": "Optimizer disabled on this server.",
+  "marlowcrystal.opt_out.hover.title": "Why is this disabled?\n",
+  "marlowcrystal.opt_out.hover.server": "• This server has requested Marlow's Crystal Optimizer to be disabled.\n",
+  "marlowcrystal.opt_out.hover.compatibility": "• This may be to enforce server rules or avoid compatibility issues.\n",
+  "marlowcrystal.opt_out.hover.scope": "\nThis only applies while you are connected to this server."
 }
